@@ -1,0 +1,19 @@
+# Prompts for the big weather pictures, made with tiny_dino_go's tools/gemart.
+# See art/README.md for the commands. Every picture shows the same valley, so
+# that changing weather looks like the same place on another day.
+
+@style Repaint the attached painting of a valley. Keep exactly the same place, composition and camera: the same mountains, lake, trees and small cottage in the same positions. Change only the weather, light, sky and season as described. Rich, softly lit digital painting for a premium weather app, painterly brushwork, deep saturated colour, atmospheric depth. The upper half is mostly open sky, calm enough that large white text stays readable on it. Portrait picture that fills the whole frame edge to edge. No text, no numbers, no letters, no watermark, no frame, no border, no user interface.
+
+@scene Target size [SIZE] pixels.
+
+clear_night    scene 480x600  A clear night: deep indigo sky full of stars with a faint Milky Way and a slim crescent moon, moonlight on the lake, warm light in the cottage windows.
+partly_day     scene 480x600  A bright day with blue sky and a few large, soft white cumulus clouds, patches of sun and cloud shadow on the meadows.
+partly_night   scene 480x600  Night with broken clouds edged in silver by the moon behind them, some stars between them, dark blue light, warm light in the cottage windows.
+cloudy_day     scene 480x600  An overcast day: a full ceiling of layered soft grey-blue clouds, muted even light, calm lake.
+cloudy_night   scene 480x600  An overcast night: heavy dark slate-blue clouds without stars or moon, very dim light, warm light in the cottage windows.
+fog            scene 480x600  Thick morning fog: pale silver-teal mist hides the mountains, only the nearest trees and the cottage are visible as soft silhouettes, diffused light.
+rain_day       scene 480x600  Steady rain in the daytime: dark blue-grey rain clouds, visible fine slanted rain streaks, rings on the lake, wet shining meadows.
+rain_night     scene 480x600  Rain at night: near-black blue clouds, fine rain streaks catching the warm light of the cottage windows, wet reflections.
+snow_day       scene 480x600  Snowfall on a winter day: snow-covered mountains, meadows and trees, large soft falling flakes, pale blue-grey sky, partly frozen lake.
+snow_night     scene 480x600  Snowfall on a winter night: snow-covered valley in deep blue light, falling flakes, warm golden light from the cottage windows on the snow.
+storm          scene 480x600  A violent thunderstorm: towering purple-black storm clouds, one bright branching lightning bolt over the mountains lighting the clouds from inside, wind-bent trees, dark choppy lake.

@@ -1,0 +1,7 @@
+# The first picture. All the others are repainted from it (scenes.txt).
+
+@style Rich, softly lit digital painting for a premium weather app, painterly brushwork, deep saturated colour, atmospheric depth. An alpine valley seen from a slightly raised viewpoint: snow-tipped mountains in the distance, a calm lake in the middle, dark green conifers and flowering meadows in front, one small wooden cottage at the lower right. The upper half is open sky, calm enough that large white text stays readable on it. Portrait picture, aspect ratio 4:5, that fills the whole frame edge to edge. The attached picture is not a style reference; ignore it completely. No animals, no people, no text, no letters, no watermark, no frame, no user interface.
+
+@scene Target size [SIZE] pixels.
+
+clear_day      scene 480x600  A perfect clear summer day: luminous deep blue sky fading to a warm glow at the horizon, bright sun high at the upper right, sparkling lake.

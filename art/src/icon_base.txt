@@ -1,0 +1,7 @@
+# The first icon. The others follow its style (icons.txt).
+
+@style A single weather icon for a premium weather app: glossy, softly lit 3D-painted look, smooth rounded shapes, gentle gradients, light from the upper left, saturated friendly colours. The attached picture is only a hint for the painterly colours; do not draw a landscape. Centred, filling about 85 percent of a square picture. Background: one flat solid pure magenta #FF00FF everywhere outside the icon, without any gradient. No drop shadow, no glow onto the background, no magenta or pink in the icon, no text, no frame.
+
+@icon Square picture, still readable at [SIZE] pixels.
+
+icon_partly_day   icon 48x48  A golden sun with short rounded rays, half hidden behind one plump white cloud with soft blue-grey shading.

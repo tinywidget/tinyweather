@@ -1,0 +1,5 @@
+{
+	"inherits": ["esp32p4-module-devkit"],
+	"linkerscript": "targets/jc4880p443.ld",
+	"default-stack-size": 10240
+}

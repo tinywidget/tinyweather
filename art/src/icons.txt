@@ -1,0 +1,14 @@
+# Weather icons, in the style of icon_partly_day (icon_base.txt).
+
+@style Draw a new icon of the same set as the attached icon: same glossy, softly lit 3D-painted look, same cloud shape and shading, same light from the upper left, same colours, same size in the frame. Centred, filling about 85 percent of a square picture. Background: one flat solid pure magenta #FF00FF everywhere outside the icon, without any gradient. No drop shadow, no glow onto the background, no magenta or pink in the icon, no text, no frame.
+
+@icon Square picture, still readable at [SIZE] pixels.
+
+icon_clear_day     icon 48x48  Only the golden sun with short rounded rays. No cloud.
+icon_clear_night   icon 48x48  A pale gold crescent moon with two small golden stars. No cloud.
+icon_partly_night  icon 48x48  A pale gold crescent moon, half hidden behind the plump cloud.
+icon_cloudy        icon 48x48  Two plump clouds overlapping, a white one in front of a darker blue-grey one. No sun.
+icon_fog           icon 48x48  The plump cloud with three thick, rounded, horizontal pale blue-grey bars of fog below it. No sun.
+icon_rain          icon 48x48  The plump cloud in blue-grey with five big glossy blue raindrops falling below it. No sun.
+icon_snow          icon 48x48  The plump cloud with four big, simple, icy light-blue snowflakes below it. No sun.
+icon_storm         icon 48x48  A dark slate-blue plump cloud with one big glossy yellow lightning bolt below it and two blue raindrops. No sun.
