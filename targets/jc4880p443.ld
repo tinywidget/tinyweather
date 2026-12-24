@@ -44,7 +44,7 @@ MEMORY
      * and corrupts the heap here (tinygo-org/tinygo issue 6893).
      * Also, only the static data is in this region, at the very end. All the
      * SRAM below it is for the heap, see _heap_start. */
-    SRAM  (rwx) : ORIGIN = 0x4FF73000, LENGTH = 0xD000
+    SRAM  (rwx) : ORIGIN = 0x4FF71000, LENGTH = 0xF000
 
     /* Flash-mapped via unified SPI0 MMU.
      * A single region covers both IROM (code) and DROM (rodata).
