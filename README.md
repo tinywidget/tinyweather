@@ -31,6 +31,11 @@ This takes a while: the pictures are about 7 MB. On a PC:
 There, Wi-Fi is pretended (the password is "password"), but the weather is
 real.
 
+On a Luckfox Lyra Zero W with an 800x480 Raspberry Pi 7" display, without an
+operating system, see `tinygo_rk3506`, which has to be next to this folder too.
+Wi-Fi has no driver there yet, so only the demo areas have weather, and
+settings last until the board restarts.
+
 ## Things to know
 
 - **The Wi-Fi password** is stored in the board's flash without encryption, in

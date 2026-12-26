@@ -1,19 +1,28 @@
-//go:build tinygo
+//go:build esp32p4
 
 package main
 
 import (
-	"runtime"
 	"time"
+	"unsafe"
 
 	"github.com/tinywidget/tinywidget/backend/jc4880"
 
-	"tinyweather/forecast"
 	"tinyweather/radio"
 	"tinyweather/ui"
 )
 
 var wireless radio.Radio
+
+// screen is the board that run gets.
+type screen = jc4880.Board
+
+// turning is for boards that spend time on turning the picture.
+func turning(*screen) time.Duration { return 0 }
+
+func memoryEnds() (start, end uintptr) {
+	return uintptr(unsafe.Pointer(&heapStart)), uintptr(unsafe.Pointer(&heapTop))
+}
 
 func main() {
 	slowCPU()
@@ -29,35 +38,4 @@ func main() {
 	})
 	goBig(func() { fail(run(board, root)) })
 	root.Work() // this goroutine has nothing else to do, and saves another one
-}
-
-func fail(err error) {
-	for {
-		println("FAIL", err.Error())
-		time.Sleep(time.Second)
-	}
-}
-
-// fetch and search also tell on USB serial how it went, and how much memory
-// is left.
-func fetch(a *forecast.Area) (forecast.Forecast, error) {
-	start := time.Now()
-	f, err := forecast.Fetch(a)
-	report("fetched "+a.Name, err, start)
-	return f, err
-}
-
-func search(name string) ([]forecast.Area, error) {
-	start := time.Now()
-	found, err := forecast.Search(name)
-	report("searched", err, start)
-	return found, err
-}
-
-func report(what string, err error, start time.Time) {
-	took := time.Since(start)
-	var m runtime.MemStats
-	runtime.GC()
-	runtime.ReadMemStats(&m)
-	println(what, "- ok:", err == nil, "- ms", int(took.Milliseconds()), "- heap", m.HeapInuse, "of", m.HeapSys)
 }

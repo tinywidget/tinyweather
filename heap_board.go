@@ -1,4 +1,4 @@
-//go:build tinygo
+//go:build esp32p4
 
 package main
 
@@ -21,9 +21,6 @@ const (
 
 //go:linkname setHeapEnd runtime.setHeapEnd
 func setHeapEnd(end uintptr)
-
-//go:linkname freeRangeStats runtime.freeRangeStats
-func freeRangeStats(dump bool) (free, largest uintptr)
 
 //go:linkname popFreeRange runtime.popFreeRange
 func popFreeRange(blocks uintptr) unsafe.Pointer

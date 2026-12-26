@@ -8,7 +8,6 @@ import (
 	"unsafe"
 
 	tw "github.com/tinywidget/tinywidget"
-	"github.com/tinywidget/tinywidget/backend/jc4880"
 	"github.com/tinywidget/tinywidget/paint"
 
 	"tinyweather/store"
@@ -16,7 +15,7 @@ import (
 )
 
 // With -tags=bench, a pretend finger uses the app, and the time that each
-// thing takes goes to USB serial. If a network is saved, the bench joins it and
+// thing takes goes to the serial port. If a network is saved, the bench joins it and
 // also searches and fetches. It leaves the settings in the flash alone.
 
 // scratch has a copy of the settings, for the bench to change.
@@ -41,6 +40,9 @@ func (s *scratch) Write(n int, p []byte) error {
 	copy(s[n][:], p)
 	return nil
 }
+
+//go:linkname freeRangeStats runtime.freeRangeStats
+func freeRangeStats(dump bool) (free, largest uintptr)
 
 // guards are pieces of memory with a known content, to find out if something
 // else writes there. They stay the same all the time: the garbage collector
@@ -83,8 +85,8 @@ func checkGuards(round int) {
 func stacks() {
 	const canary = 0xb83bf575
 	print("  stack bytes never used:")
-	end := uintptr(unsafe.Pointer(&heapTop))
-	for p := (uintptr(unsafe.Pointer(&heapStart)) + 15) &^ 15; p+4096 < end; p += 16 {
+	start, end := memoryEnds()
+	for p := (start + 15) &^ 15; p+4096 < end; p += 16 {
 		if *(*uint32)(unsafe.Pointer(p)) != canary {
 			continue
 		}
@@ -156,7 +158,7 @@ var parts = []part{
 }
 
 type timed struct {
-	*jc4880.Board
+	*screen
 	part, step  int
 	began, last time.Time
 	drawn, late int
@@ -165,7 +167,7 @@ type timed struct {
 }
 
 func (t *timed) Read() (x, y int, down bool, err error) {
-	t.Board.Read()
+	t.screen.Read()
 	x, y, down = parts[t.part].at(t.step)
 	return x, y, down, nil
 }
@@ -173,7 +175,7 @@ func (t *timed) Read() (x, y int, down bool, err error) {
 func (t *timed) Show(changed []paint.Rect) error {
 	d := time.Since(t.began)
 	t.worst, t.sum, t.drawn = max(t.worst, d), t.sum+d, t.drawn+1
-	err := t.Board.Show(changed)
+	err := t.screen.Show(changed)
 	now := time.Now()
 	if !t.idle && now.Sub(t.last) > 25*time.Millisecond {
 		t.late++
@@ -182,8 +184,8 @@ func (t *timed) Show(changed []paint.Rect) error {
 	return err
 }
 
-func run(board *jc4880.Board, root *ui.Weather) error {
-	t := &timed{Board: board, idle: true}
+func run(board *screen, root *ui.Weather) error {
+	t := &timed{screen: board, idle: true}
 	app := tw.NewApp(t, t, root)
 	app.SetTheme(&ui.Theme)
 	var m runtime.MemStats
@@ -193,7 +195,7 @@ func run(board *jc4880.Board, root *ui.Weather) error {
 		for t.part = range parts {
 			t.drawn, t.late, t.worst, t.sum = 0, 0, 0, 0
 			runtime.ReadMemStats(&m)
-			before := m.Mallocs
+			before, turned := m.Mallocs, turning(board)
 			if do := parts[t.part].do; do != nil {
 				do(app)
 			}
@@ -215,6 +217,7 @@ func run(board *jc4880.Board, root *ui.Weather) error {
 			runtime.ReadMemStats(&m)
 			println(round, parts[t.part].name+": frames", t.drawn, "late", t.late,
 				"mean us", int(t.sum.Microseconds())/max(t.drawn, 1), "worst us", int(t.worst.Microseconds()),
+				"turning us", int((turning(board)-turned).Microseconds())/max(t.drawn, 1),
 				"allocations", m.Mallocs-before, "heap", m.HeapInuse, "of", m.HeapSys)
 		}
 		println("Wi-Fi state", wireless.Status().State, "(2 is connected)")

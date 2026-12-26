@@ -1,4 +1,4 @@
-//go:build tinygo
+//go:build esp32p4
 
 package main
 

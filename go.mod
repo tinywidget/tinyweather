@@ -7,6 +7,7 @@ require (
 	github.com/tinywidget/tinywidget v0.1.0
 	github.com/tinywidget/tinywidget/backend/desktop v0.0.0-00010101000000-000000000000
 	github.com/tinywidget/tinywidget/backend/jc4880 v0.0.0-00010101000000-000000000000
+	github.com/tinywidget/tinywidget/backend/lyra v0.0.0-00010101000000-000000000000
 	golang.org/x/image v0.45.0
 )
 
@@ -19,6 +20,7 @@ require (
 	golang.org/x/sync v0.22.0 // indirect
 	golang.org/x/sys v0.47.0 // indirect
 	golang.org/x/text v0.41.0 // indirect
+	tinygo_rk3506 v0.0.0 // indirect
 )
 
 // The toolkit's new widgets (Image, Card, sideways scrolling) are not
@@ -27,4 +29,6 @@ replace (
 	github.com/tinywidget/tinywidget => ../tinywidget
 	github.com/tinywidget/tinywidget/backend/desktop => ../tinywidget/backend/desktop
 	github.com/tinywidget/tinywidget/backend/jc4880 => ../tinywidget/backend/jc4880
+	github.com/tinywidget/tinywidget/backend/lyra => ../tinywidget/backend/lyra
+	tinygo_rk3506 => ../tinygo_rk3506
 )
