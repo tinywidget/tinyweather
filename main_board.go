@@ -17,8 +17,9 @@ var wireless radio.Radio
 // screen is the board that run gets.
 type screen = jc4880.Board
 
-// turning is for boards that spend time on turning the picture.
-func turning(*screen) time.Duration { return 0 }
+// turning is for boards that spend time on turning the picture, and wait for
+// other hardware in a part of it.
+func turning(*screen) (all, waiting time.Duration) { return 0, 0 }
 
 func memoryEnds() (start, end uintptr) {
 	return uintptr(unsafe.Pointer(&heapStart)), uintptr(unsafe.Pointer(&heapTop))

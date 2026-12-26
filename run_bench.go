@@ -195,7 +195,8 @@ func run(board *screen, root *ui.Weather) error {
 		for t.part = range parts {
 			t.drawn, t.late, t.worst, t.sum = 0, 0, 0, 0
 			runtime.ReadMemStats(&m)
-			before, turned := m.Mallocs, turning(board)
+			before := m.Mallocs
+			turned, waited := turning(board)
 			if do := parts[t.part].do; do != nil {
 				do(app)
 			}
@@ -215,9 +216,10 @@ func run(board *screen, root *ui.Weather) error {
 				}
 			}
 			runtime.ReadMemStats(&m)
+			all, waiting := turning(board)
 			println(round, parts[t.part].name+": frames", t.drawn, "late", t.late,
 				"mean us", int(t.sum.Microseconds())/max(t.drawn, 1), "worst us", int(t.worst.Microseconds()),
-				"turning us", int((turning(board)-turned).Microseconds())/max(t.drawn, 1),
+				"turning us", int((all-turned).Microseconds())/max(t.drawn, 1), "of it waiting", int((waiting-waited).Microseconds())/max(t.drawn, 1),
 				"allocations", m.Mallocs-before, "heap", m.HeapInuse, "of", m.HeapSys)
 		}
 		println("Wi-Fi state", wireless.Status().State, "(2 is connected)")

@@ -29,7 +29,7 @@ func main() {
 	fail(run(board, root))
 }
 
-func turning(b *screen) time.Duration { return b.Turning }
+func turning(b *screen) (all, waiting time.Duration) { return b.Turning, b.Waiting }
 
 //go:extern _heap_start
 var heapStart [0]byte
