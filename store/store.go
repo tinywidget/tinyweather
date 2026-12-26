@@ -1,5 +1,6 @@
 // Package store keeps the app's settings where they survive a restart: in the
-// last two sectors of the board's flash, or in a file on a PC.
+// last two sectors of the board's flash (of the partition "boot" on the Lyra), or
+// in a file on a PC.
 //
 // The Wi-Fi password is among them, not encrypted.
 package store

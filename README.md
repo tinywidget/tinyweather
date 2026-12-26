@@ -34,13 +34,14 @@ real.
 On a Luckfox Lyra Zero W with an 800x480 Raspberry Pi 7" display, without an
 operating system, see `tinygo_rk3506`. That and the Wi-Fi driver `tiny_aic8800`
 have to be next to this folder too. Run `tools/firmware.sh` in `tiny_aic8800`
-first. Settings, the Wi-Fi password too, last until the board restarts. The
-driver is under the GPL, version 2, so a program for this board is too.
+first. The driver is under the GPL, version 2, so a program for this board is
+too.
 
 ## Things to know
 
 - **The Wi-Fi password** is stored in the board's flash without encryption, in
-  the last two sectors. "Forget this network" erases it. Untick "Remember it" to
+  the last two sectors. On the Lyra, it is in the last two blocks of the
+  partition `boot`. "Forget this network" erases it. Untick "Remember it" to
   keep it in memory only.
 - **The forecast travels over plain HTTP**, because the board has no TLS. Others
   on the network can see which city you look at.
