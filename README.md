@@ -32,9 +32,10 @@ There, Wi-Fi is pretended (the password is "password"), but the weather is
 real.
 
 On a Luckfox Lyra Zero W with an 800x480 Raspberry Pi 7" display, without an
-operating system, see `tinygo_rk3506`, which has to be next to this folder too.
-Wi-Fi has no driver there yet, so only the demo areas have weather, and
-settings last until the board restarts.
+operating system, see `tinygo_rk3506`. That and the Wi-Fi driver `tiny_aic8800`
+have to be next to this folder too. Run `tools/firmware.sh` in `tiny_aic8800`
+first. Settings, the Wi-Fi password too, last until the board restarts. The
+driver is under the GPL, version 2, so a program for this board is too.
 
 ## Things to know
 

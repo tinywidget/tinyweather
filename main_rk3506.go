@@ -11,8 +11,7 @@ import (
 	"tinyweather/ui"
 )
 
-// The Luckfox Lyra Zero W, without an operating system. Its Wi-Fi has no
-// driver here yet, so only the demo areas have weather. See README.md.
+// The Luckfox Lyra Zero W, without an operating system. See README.md.
 
 type screen = lyra.Board
 

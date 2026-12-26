@@ -2,6 +2,6 @@
 
 package main
 
-import "tinyweather/wifi"
+import "tinyweather/radio"
 
-var wireless wifi.None
+var wireless radio.Radio
