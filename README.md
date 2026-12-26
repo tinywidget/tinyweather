@@ -116,3 +116,10 @@ there.
 `go test ./...` uses the app with a pretend finger. With `SHOTS=folder` it saves
 pictures of the screens. On the board, `-tags=bench` does the same and prints
 how long frames take.
+
+## License
+
+Copyright 2026 John Harris. Licensed under the Apache License, Version 2.0, see
+[LICENSE](LICENSE), except for `radio/radio_rk3506.go`, which is under the GPL,
+version 2 only, like the Lyra's Wi-Fi driver that it uses.
+[THIRD_PARTY.md](THIRD_PARTY.md) lists what comes from others.
