@@ -1,4 +1,4 @@
-//go:build rk3506 && bench
+//go:build (rk3506 || rk3566) && bench
 
 package main
 

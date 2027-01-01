@@ -44,10 +44,12 @@ type bench struct {
 	err      error
 }
 
-func start(t *testing.T, flash *memory) *bench {
-	b := &bench{Screen: widgettest.NewScreen(480, 800), t: t, radio: &wifi.Fake{}, flash: flash, now: time.Unix(1e9, 0)}
+func start(t *testing.T, flash *memory) *bench { return startOn(t, flash, 480, 800, false) }
+
+func startOn(t *testing.T, flash *memory, width, height int, wired bool) *bench {
+	b := &bench{Screen: widgettest.NewScreen(width, height), t: t, radio: &wifi.Fake{}, flash: flash, now: time.Unix(1e9, 0)}
 	b.w = New(Config{
-		Radio: b.radio, Flash: flash, Inline: true, Now: func() time.Time { return b.now },
+		Radio: b.radio, Wired: wired, Width: width, Height: height, Flash: flash, Inline: true, Now: func() time.Time { return b.now },
 		Fetch: func(a *forecast.Area) (forecast.Forecast, error) {
 			b.fetched = append(b.fetched, a.Name)
 			s := forecast.Scene{Code: 63, Start: 14, High: 151, Low: -32, UV: 42, Wind: 230, Rain: 80}

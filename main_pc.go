@@ -3,6 +3,7 @@
 package main
 
 import (
+	"flag"
 	"log"
 	"time"
 
@@ -16,8 +17,12 @@ import (
 )
 
 func main() {
-	win := desktop.Open("TinyWeather", 480, 800)
+	w := flag.Int("w", 480, "width of the screen")
+	h := flag.Int("h", 800, "height of the screen; less than the width gives two columns")
+	flag.Parse()
+	win := desktop.Open("TinyWeather", *w, *h)
 	root := ui.New(ui.Config{
+		Width: *w, Height: *h,
 		Radio: &wifi.Fake{Delay: time.Second}, Flash: store.Default(), Fetch: forecast.Fetch, Search: forecast.Search,
 	})
 	go root.Work()

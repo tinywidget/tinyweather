@@ -18,6 +18,9 @@ func flash() store.Flash { return store.Default() }
 func run(board *screen, root *ui.Weather) error {
 	app := tw.NewApp(board, board, root)
 	app.SetTheme(&ui.Theme)
+	if attach != nil {
+		attach(app)
+	}
 	last := time.Now()
 	for {
 		drawn, err := app.Step()

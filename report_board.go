@@ -6,8 +6,13 @@ import (
 	"runtime"
 	"time"
 
+	tw "github.com/tinywidget/tinywidget"
+
 	"tinyweather/forecast"
 )
+
+// attach, if set, gives the app more ways of input before it starts.
+var attach func(*tw.App)
 
 func fail(err error) {
 	for {
@@ -34,6 +39,10 @@ func search(name string) ([]forecast.Area, error) {
 
 func report(what string, err error, start time.Time) {
 	took := time.Since(start)
+	if runtime.GOARCH == "arm64" { // counting its 774 MB would stop the app for 83 ms
+		println(what, "- ok:", err == nil, "- ms", int(took.Milliseconds()))
+		return
+	}
 	var m runtime.MemStats
 	runtime.GC()
 	runtime.ReadMemStats(&m)

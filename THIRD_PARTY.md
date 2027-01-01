@@ -20,3 +20,4 @@ Not part of this repository, but built into programs that use them:
 - on the Lyra Zero W: [tinygo_rk3506](https://github.com/tinywidget/tinygo_rk3506)
   (Apache 2.0) and [tiny_aic8800](https://github.com/tinywidget/tiny_aic8800) (GPL,
   version 2 only)
+- on the Radxa ZERO 3E: `tinygo_rk3566` (Apache 2.0), which lists the work by others in it

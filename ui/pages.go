@@ -171,6 +171,9 @@ func (w *Weather) settingsPage() tw.Widget {
 		Title: "Wi-Fi", Subtitle: w.wifiLine(), OnTap: w.openWifi,
 		Leading: &tw.Icon{Icon: icons.Wifi4, Color: w.App().Theme().Colors.Primary},
 	}
+	if w.cfg.Wired {
+		w.wifiTile.Title, w.wifiTile.OnTap, w.wifiTile.Leading = "Network", nil, nil
+	}
 	about := &tw.ListTile{Title: "About", Subtitle: "Where the weather and pictures come from", OnTap: func() {
 		w.App().ShowDialog(&tw.AlertDialog{
 			Title:   "TinyWeather",

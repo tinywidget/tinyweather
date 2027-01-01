@@ -2,8 +2,8 @@
 
 A weather app for microcontroller boards with a 480x800 touchscreen, made with
 [TinyWidget](https://github.com/tinywidget/tinywidget) and TinyGo. It runs on the
-Guition JC4880P443C (ESP32-P4), on the Luckfox Lyra Zero W (RK3506B) without an
-operating system, and in a window on a PC.
+Guition JC4880P443C (ESP32-P4), on the Luckfox Lyra Zero W (RK3506B) and the Radxa
+ZERO 3E (RK3566) without an operating system, and in a window on a PC.
 
 <p align="center">
   <img src="docs/sunny.png" width="30%" alt="A sunny day, with the next hours and a temperature curve">
@@ -45,7 +45,7 @@ This takes a while: the pictures are about 7 MB. On a PC:
     go run .
 
 There, Wi-Fi is pretended (the password is "password"), but the weather is
-real.
+real. `-w 800 -h 480` shows how it looks on a wide screen.
 
 On a Luckfox Lyra Zero W with an 800x480 Raspberry Pi 7" display, without an
 operating system, see [tinygo_rk3506](https://github.com/tinywidget/tinygo_rk3506).
@@ -53,6 +53,16 @@ That and the Wi-Fi driver [tiny_aic8800](https://github.com/tinywidget/tiny_aic8
 have to be next to this folder too. Run `tools/firmware.sh` in `tiny_aic8800`
 first. The driver is under the GPL, version 2, so a program for this board is
 too.
+
+On a Radxa ZERO 3E, the app uses a monitor at the HDMI port, a mouse or keyboard at the
+USB port and a network cable instead of Wi-Fi. `tinygo_rk3566` has to be next to this
+folder. From there:
+
+    tools/build.sh rk3566 ../tinyweather
+    go run ./cmd/run build/tinyweather-rk3566.elf
+
+The cable connects by itself. The settings are kept in memory only, so they are gone
+after a restart.
 
 ## How fast it is
 
@@ -79,6 +89,18 @@ What made the difference, scrolling the main page down:
 | First version | 8.1 ms | 6.1 ms | 14.1 ms |
 | Faster copying and turning, with NEON | 1.2 ms | 3.5 ms | 4.7 ms |
 | Turning with the 2D engine | 1.1 ms | 1.1 ms | 2.2 ms |
+
+The Radxa ZERO 3E at 1104 MHz, with an 800x480 monitor, measured the same way:
+
+| | Frames | Drawing, mean | Drawing, worst | Copying to the display | Late frames |
+| --- | --- | --- | --- | --- | --- |
+| Scrolling the cards down | 176 | 0.3 ms | 0.8 to 12.3 ms | 0.5 ms | 0 |
+| Scrolling them up | 185 | 0.3 ms | 1.3 ms | 0.5 ms | 0 |
+| Swiping through the hours | 195 | 0.4 to 0.5 ms | 2.9 to 16.0 ms | 0.2 ms | 0 |
+| Scrolling the list of areas | 97 | 0.2 ms | 0.5 ms | 0.2 ms | 0 |
+| Opening the settings | 20 | 0.5 ms | 1.8 to 2.1 ms | 0.5 ms | 0 |
+
+The worst ones are when a demo moves on and the whole big picture changes.
 
 There is no such table for the Guition board yet. TinyWidget's README has
 [measurements of its widgets](https://github.com/tinywidget/tinywidget#how-fast-it-is)
@@ -110,7 +132,7 @@ there.
 | `ui` | the screens |
 | `forecast` | areas, Open-Meteo, demo weather |
 | `store` | settings in flash |
-| `wifi`, `radio` | Wi-Fi as the app sees it, and the board's |
+| `wifi`, `radio` | the network as the app sees it, and the boards' Wi-Fi or cable |
 | `art` | pictures; see `art/README.md` |
 
 `go test ./...` uses the app with a pretend finger. With `SHOTS=folder` it saves

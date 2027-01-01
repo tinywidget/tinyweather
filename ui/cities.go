@@ -93,6 +93,13 @@ type searchPage struct {
 }
 
 func (w *Weather) openSearch() {
+	if w.cfg.Wired && w.cfg.Radio.Status().State != wifi.Connected {
+		w.App().ShowDialog(&tw.AlertDialog{
+			Title: "Not connected", Text: "Finding a city needs the network. " + w.wifiLine() + ".",
+			Actions: []tw.Widget{&tw.TextButton{Label: "OK", OnPressed: func() { w.App().Pop() }}},
+		})
+		return
+	}
 	if w.cfg.Radio.Status().State != wifi.Connected {
 		w.App().ShowDialog(&tw.AlertDialog{
 			Title: "Not connected", Text: "Finding a city needs Wi-Fi.",

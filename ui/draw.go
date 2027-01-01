@@ -167,12 +167,19 @@ func (d *dayRow) Paint(c *paint.Canvas) {
 	f, w := d.Theme().Fonts, d.Size().W
 	body, small := f[tw.BodyMedium], f[tw.BodySmall]
 	y := (56 - body.Height()) / 2
-	c.Text(body, 0, y, d.name, white)
-	c.Picture(d.icon, 122, 4)
-	c.Text(small, 176, (56-small.Height())/2, d.rain, blue)
-	right(c, body, 268, y, d.low, soft)
+	name, x := d.name, 0
+	if w < 380 { // leave more room for the bar
+		x = -58
+		if name != "Today" {
+			name = name[:3]
+		}
+	}
+	c.Text(body, 0, y, name, white)
+	c.Picture(d.icon, x+122, 4)
+	c.Text(small, x+176, (56-small.Height())/2, d.rain, blue)
+	right(c, body, x+268, y, d.low, soft)
 	right(c, body, w, y, d.high, white)
-	x0, x1 := 280, w-56
+	x0, x1 := x+280, w-56
 	c.RRect(paint.Rect{X0: x0, Y0: 24, X1: x1, Y1: 32}, 4, track)
 	span := max(int(d.weekTop-d.weekLow), 1)
 	a := x0 + int(d.from-d.weekLow)*(x1-x0)/span

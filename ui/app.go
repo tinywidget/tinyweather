@@ -27,10 +27,17 @@ const (
 // Config is what the app runs with.
 type Config struct {
 	Radio wifi.Radio
+	// Wired says that Radio is a network cable. It connects by itself, so there
+	// is nothing to set up.
+	Wired bool
 	Flash store.Flash
 	Fetch func(*forecast.Area) (forecast.Forecast, error)
 	// Search finds places by name.
 	Search func(name string) ([]forecast.Area, error)
+
+	// Width and Height are the screen's. If it is wider than high, the first
+	// page has two columns. The default is 480x800.
+	Width, Height int
 
 	// Now is time.Now if nil. With Inline, for tests, nobody calls Work, and
 	// its jobs are done at once.
@@ -74,6 +81,9 @@ type Weather struct {
 func New(cfg Config) *Weather {
 	if cfg.Now == nil {
 		cfg.Now = time.Now
+	}
+	if cfg.Width == 0 {
+		cfg.Width, cfg.Height = 480, 800
 	}
 	w := &Weather{cfg: cfg, jobs: make(chan func(), 16)}
 	var err error
@@ -138,7 +148,7 @@ func (w *Weather) run(job func() error, done func(error)) {
 func (w *Weather) Tick() {
 	now := w.cfg.Now()
 	st := w.cfg.Radio.Status()
-	if !w.joining && !now.Before(w.nextJoin) {
+	if !w.cfg.Wired && !w.joining && !now.Before(w.nextJoin) {
 		switch {
 		case st.State == wifi.Lost:
 			w.rejoin(w.cfg.Radio.Reconnect)
@@ -190,6 +200,10 @@ func (w *Weather) refresh() {
 		w.step++
 		w.showDemo()
 	case w.cfg.Radio.Status().State != wifi.Connected:
+		if w.cfg.Wired {
+			w.App().ShowSnackBar(w.wifiLine())
+			return
+		}
 		w.App().ShowSnackBar("Not connected to Wi-Fi")
 	case !w.fetching:
 		w.fetch(true)
@@ -284,7 +298,21 @@ func (w *Weather) radioChanged() {
 
 // wifiLine says how the connection is.
 func (w *Weather) wifiLine() string {
-	switch st := w.cfg.Radio.Status(); st.State {
+	st := w.cfg.Radio.Status()
+	if w.cfg.Wired {
+		switch st.State {
+		case wifi.Connecting:
+			return "Plugged in, connecting"
+		case wifi.Connected:
+			return "Connected, " + st.IP
+		case wifi.Lost:
+			return "Plugged in, but the network gives no address"
+		case wifi.Failed:
+			return "The network port doesn't work"
+		}
+		return "The network cable is not plugged in"
+	}
+	switch st.State {
 	case wifi.Connecting:
 		return "Connecting to " + st.SSID
 	case wifi.Connected:

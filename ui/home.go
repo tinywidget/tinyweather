@@ -11,7 +11,10 @@ import (
 	"tinyweather/wifi"
 )
 
-const heroHeight = 560 // of the big picture
+const (
+	heroHeight = 560 // of the big picture
+	cardsWidth = 560 // at most, of the column beside it on a wide screen
+)
 
 // home has the widgets of the first page that change.
 type home struct {
@@ -108,9 +111,13 @@ func (w *Weather) build() {
 				&tw.Text{Value: w.range_, Color: white, MaxLines: 1}),
 		}}},
 	)}}
+	setUp := tw.Widget(w.wifiButton)
+	if w.cfg.Wired {
+		setUp = &tw.SizedBox{}
+	}
 	nothing := &tw.Visibility{Visible: w.empty, Child: &tw.Padding{Padding: tw.All(20), Child: &tw.Card{
 		Color: night.WithOpacity(65), Padding: tw.All(24), Child: stretched(20,
-			&tw.Text{Value: w.hint, Color: white}, w.wifiButton),
+			&tw.Text{Value: w.hint, Color: white}, setUp),
 	}}}
 
 	cells := make([]tw.Widget, len(w.hours))
@@ -122,13 +129,19 @@ func (w *Weather) build() {
 		Color: night.WithOpacity(55), BorderRadius: 20, Padding: tw.Symmetric(8, 4), Child: w.strip,
 	}}}
 
-	hero := &tw.Stack{Children: []tw.Widget{
-		&tw.Image{Value: w.scene},
-		&tw.SizedBox{Width: 480, Height: heroHeight, Child: &tw.Column{
+	// On a wide screen, the picture fills a column of its own, which stands still.
+	wide := w.cfg.Width > w.cfg.Height
+	width, height, fit := 480, heroHeight, tw.BoxFitNone
+	if wide {
+		width, height, fit = w.cfg.Width-min(w.cfg.Width*47/100, cardsWidth), w.cfg.Height, tw.BoxFitCover
+	}
+	hero := &tw.SizedBox{Width: width, Height: height, Child: &tw.Stack{Children: []tw.Widget{
+		&tw.Image{Value: w.scene, Fit: fit},
+		&tw.SizedBox{Width: width, Height: height, Child: &tw.Column{
 			CrossAxisAlignment: tw.CrossAxisStretch,
 			Children:           []tw.Widget{&tw.SizedBox{Height: 12}, bar, &tw.SizedBox{Height: 4}, now, nothing, &tw.Spacer{}, hours},
 		}},
-	}}
+	}}}
 
 	week := make([]tw.Widget, len(w.days))
 	for i := range w.days {
@@ -158,11 +171,16 @@ func (w *Weather) build() {
 		section("Air pressure at sea level", &tw.Align{Alignment: tw.CenterLeft, Child: number(w.pressure, w.pressureUnit)}),
 	)}}
 
-	w.scroll = &tw.SingleChildScrollView{Child: stretched(12, hero, more,
-		&tw.Padding{Padding: tw.EdgeInsets{Left: 20, Right: 20, Top: 4, Bottom: 24}, Child: stretched(4,
-			&tw.Text{Value: w.status, Style: tw.BodySmall, Color: soft, TextAlign: tw.AlignCenter},
-			&tw.Text{Data: "Weather data by Open-Meteo.com (CC BY 4.0)", Style: tw.BodySmall, Color: soft, TextAlign: tw.AlignCenter},
-		)})}
+	credits := &tw.Padding{Padding: tw.EdgeInsets{Left: 20, Right: 20, Top: 4, Bottom: 24}, Child: stretched(4,
+		&tw.Text{Value: w.status, Style: tw.BodySmall, Color: soft, TextAlign: tw.AlignCenter},
+		&tw.Text{Data: "Weather data by Open-Meteo.com (CC BY 4.0)", Style: tw.BodySmall, Color: soft, TextAlign: tw.AlignCenter},
+	)}
+	if wide {
+		w.scroll = &tw.SingleChildScrollView{Child: stretched(12, &tw.SizedBox{}, more, credits)}
+		w.Body = &tw.Row{CrossAxisAlignment: tw.CrossAxisStretch, Children: []tw.Widget{hero, &tw.Expanded{Child: w.scroll}}}
+		return
+	}
+	w.scroll = &tw.SingleChildScrollView{Child: stretched(12, hero, more, credits)}
 	w.Body = w.scroll
 }
 
@@ -188,6 +206,11 @@ func (w *Weather) showTime() {
 			w.hint.Set("Getting the weather for " + a.Name + ".")
 		case st == wifi.Connecting || w.joining:
 			w.hint.Set("Connecting to Wi-Fi.")
+			if w.cfg.Wired {
+				w.hint.Set("Connecting to the network.")
+			}
+		case w.cfg.Wired:
+			w.hint.Set(w.wifiLine() + ". The demo areas work without it.")
 		default:
 			w.hint.Set("Live weather needs Wi-Fi. The demo areas work without it.")
 		}

@@ -9,8 +9,10 @@ require (
 	github.com/tinywidget/tinywidget/backend/desktop v0.0.0-00010101000000-000000000000
 	github.com/tinywidget/tinywidget/backend/jc4880 v0.0.0-00010101000000-000000000000
 	github.com/tinywidget/tinywidget/backend/lyra v0.0.0-00010101000000-000000000000
+	github.com/tinywidget/tinywidget/backend/radxa v0.0.0-00010101000000-000000000000
 	golang.org/x/image v0.45.0
 	tinygo_rk3506 v0.0.0
+	tinygo_rk3566 v0.0.0
 )
 
 require (
@@ -32,5 +34,7 @@ replace (
 	github.com/tinywidget/tinywidget/backend/desktop => ../tinywidget/backend/desktop
 	github.com/tinywidget/tinywidget/backend/jc4880 => ../tinywidget/backend/jc4880
 	github.com/tinywidget/tinywidget/backend/lyra => ../tinywidget/backend/lyra
+	github.com/tinywidget/tinywidget/backend/radxa => ../tinywidget/backend/radxa
 	tinygo_rk3506 => ../tinygo_rk3506
+	tinygo_rk3566 => ../tinygo_rk3566
 )
