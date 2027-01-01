@@ -10,6 +10,8 @@ github.com/soypat/lneto v0.4.1-0.20261222195253-4a1a0a057bc1 h1:n3hdUYoUyTsaJ/Pj
 github.com/soypat/lneto v0.4.1-0.20261222195253-4a1a0a057bc1/go.mod h1:Be5PjwoYukvHFiUXxpYi8+ppH2F/gw/vjGBvFdv+Ti8=
 github.com/tinywidget/tiny_esp_hosted v0.0.0-20261224000604-a78a6c60f9d0 h1:RoOq7nIYHaqI5hCL0A9iplzSw05IySOMqlzYezaYTdo=
 github.com/tinywidget/tiny_esp_hosted v0.0.0-20261224000604-a78a6c60f9d0/go.mod h1:TYpnTouobIacsUJE7jF9tLw5R4qkGkZKSn/xP0kOwAA=
+github.com/tinywidget/tiny_esp_hosted v0.0.0-20270101013338-f2525f951579 h1:9a1Kl6XBAk8FumpCYmfoM5aEDMFYzFhI3XpBUhVh8QU=
+github.com/tinywidget/tiny_esp_hosted v0.0.0-20270101013338-f2525f951579/go.mod h1:TYpnTouobIacsUJE7jF9tLw5R4qkGkZKSn/xP0kOwAA=
 golang.org/x/image v0.45.0 h1:FMb1nTbH5H9vF55SriQHgFw5GnNL9Jg6L25BwXKzhB0=
 golang.org/x/image v0.45.0/go.mod h1:n62x/7RqlwXDvGsSU4u6IUTUf6KghUZ9Bt7cG/T9Fx4=
 golang.org/x/sync v0.22.0 h1:SZjpbeLmrCk4xhRSZFNZW5gFUeCeFgjekvI/+gfScek=

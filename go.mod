@@ -4,7 +4,7 @@ go 1.27.5
 
 require (
 	github.com/tinywidget/tiny_aic8800 v0.0.0
-	github.com/tinywidget/tiny_esp_hosted v0.0.0-20261224000604-a78a6c60f9d0
+	github.com/tinywidget/tiny_esp_hosted v0.0.0-20270101013338-f2525f951579
 	github.com/tinywidget/tinywidget v0.1.0
 	github.com/tinywidget/tinywidget/backend/desktop v0.0.0-00010101000000-000000000000
 	github.com/tinywidget/tinywidget/backend/jc4880 v0.0.0-00010101000000-000000000000
