@@ -56,7 +56,7 @@ too.
 
 On a Radxa ZERO 3E, the app uses a monitor at the HDMI port, a mouse or keyboard at the
 USB port and a network cable instead of Wi-Fi. `tinygo_rk3566` has to be next to this
-folder. From there:
+folder; it isn't published yet. From there:
 
     tools/build.sh rk3566 ../tinyweather
     go run ./cmd/run build/tinyweather-rk3566.elf
